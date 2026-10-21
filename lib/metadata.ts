@@ -1,0 +1,3 @@
+import type {Metadata} from 'next';
+import type {ContentEntry} from './types';
+export function contentMetadata(entry:ContentEntry,kind:'blogs'|'projects'):Metadata {const path=`/${kind}/${entry.slug}`;return {title:entry.title,description:entry.description,alternates:{canonical:path},openGraph:{title:entry.title,description:entry.description,url:path,type:kind==='blogs'?'article':'website',...(kind==='blogs'?{publishedTime:entry.date}:{}),images:[entry.cover||entry.poster||'/opengraph-image']},twitter:{card:'summary_large_image',title:entry.title,description:entry.description,images:[entry.cover||entry.poster||'/opengraph-image']}};}

@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.next-verify/
+out/
+*.tsbuildinfo
+.env*
+!.env.example
+.cache/
+artifacts/
+/vendor/San-Francisco-Pro-Fonts/

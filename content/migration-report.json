@@ -1,0 +1,504 @@
+[
+  {
+    "kind": "blogs",
+    "slug": "inference-scaling",
+    "headings": [
+      {
+        "id": "what-is-inferencing-in-ai",
+        "title": "What is Inferencing in AI?",
+        "level": 2
+      },
+      {
+        "id": "why-is-it-important",
+        "title": "Why is it important?",
+        "level": 3
+      },
+      {
+        "id": "how-do-we-scale-inference",
+        "title": "How do we scale inference?",
+        "level": 2
+      },
+      {
+        "id": "inference-has-a-split-personality-bandwidth-bound-and-compute-bound",
+        "title": "Inference Has a Split Personality: Bandwidth-Bound and Compute-Bound",
+        "level": 2
+      },
+      {
+        "id": "falling-off-the-cliff",
+        "title": "Falling Off the Cliff",
+        "level": 2
+      },
+      {
+        "id": "where-the-bytes-actually-go",
+        "title": "Where the Bytes Actually Go",
+        "level": 2
+      },
+      {
+        "id": "speculative-decoding",
+        "title": "Speculative Decoding",
+        "level": 2
+      },
+      {
+        "id": "parallelism-needs-a-rethink-too",
+        "title": "Parallelism Needs a Rethink Too",
+        "level": 2
+      },
+      {
+        "id": "where-this-is-headed",
+        "title": "Where This Is Headed",
+        "level": 2
+      },
+      {
+        "id": "where-this-leaves-me",
+        "title": "Where This Leaves Me",
+        "level": 2
+      },
+      {
+        "id": "references",
+        "title": "References",
+        "level": 2
+      }
+    ],
+    "links": [
+      "https://modal.com/gpu-glossary/perf/roofline-model",
+      "https://huggingface.co/blog/not-lain/kv-caching",
+      "https://en.wikipedia.org/wiki/High_Bandwidth_Memory",
+      "https://en.wikipedia.org/wiki/Half-precision_floating-point_format",
+      "https://arxiv.org/pdf/2301.12017",
+      "https://en.wikipedia.org/wiki/Ampere_(microarchitecture)",
+      "https://en.wikipedia.org/wiki/Hopper_(microarchitecture)",
+      "https://www.ibm.com/think/topics/grouped-query-attention",
+      "https://d2l.ai/chapter_attention-mechanisms-and-transformers/multihead-attention.html",
+      "https://medium.com/data-science/deepseek-v3-explained-1-multi-head-latent-attention-ed6bee2a67c4",
+      "https://huggingface.co/docs/text-generation-inference/en/conceptual/paged_attention",
+      "http://arxiv.org/html/2605.09649v1",
+      "https://h2o.ai/platform/ai-cloud/make/h2o/",
+      "https://arxiv.org/abs/2404.14469"
+    ],
+    "images": 4,
+    "sourceWords": 2143
+  },
+  {
+    "kind": "blogs",
+    "slug": "navigating-blue-team-cybersecurity-as-a-developer",
+    "headings": [
+      {
+        "id": "what-is-blue-team",
+        "title": "What is Blue Team?",
+        "level": 2
+      },
+      {
+        "id": "why-you-as-a-developer-have-an-advantage",
+        "title": "Why You as a Developer Have an Advantage",
+        "level": 2
+      },
+      {
+        "id": "core-pillars-of-cybersecurity",
+        "title": "Core Pillars of Cybersecurity",
+        "level": 2
+      },
+      {
+        "id": "networking-fundamentals",
+        "title": "Networking Fundamentals",
+        "level": 3
+      },
+      {
+        "id": "case-study-the-snowflake-data-breaches-2024",
+        "title": "Case Study: The Snowflake Data Breaches (2024)",
+        "level": 3
+      },
+      {
+        "id": "operating-systems-logging",
+        "title": "Operating Systems & Logging",
+        "level": 3
+      },
+      {
+        "id": "the-rise-of-detection-engineering",
+        "title": "The Rise of Detection Engineering",
+        "level": 2
+      },
+      {
+        "id": "the-future-of-blue-team-security",
+        "title": "The Future of Blue Team Security",
+        "level": 2
+      },
+      {
+        "id": "final-thoughts",
+        "title": "Final Thoughts",
+        "level": 2
+      }
+    ],
+    "links": [],
+    "images": 1,
+    "sourceWords": 2003
+  },
+  {
+    "kind": "blogs",
+    "slug": "rag-security-when-trust-collapses",
+    "headings": [
+      {
+        "id": "when-trust-collapses",
+        "title": "When Trust Collapses",
+        "level": 2
+      },
+      {
+        "id": "context-injection-poisoning",
+        "title": "Context Injection & Poisoning",
+        "level": 2
+      },
+      {
+        "id": "retrieval-poisoning",
+        "title": "Retrieval Poisoning",
+        "level": 3
+      },
+      {
+        "id": "how-does-it-work",
+        "title": "How does it work?",
+        "level": 4
+      },
+      {
+        "id": "why-it-is-bad",
+        "title": "Why it is bad.",
+        "level": 4
+      },
+      {
+        "id": "poisoning-the-ais-neurons",
+        "title": "Poisoning the AI’s Neurons",
+        "level": 2
+      },
+      {
+        "id": "hotflip-offsprings",
+        "title": "HotFlip & Offsprings",
+        "level": 3
+      },
+      {
+        "id": "eyes-on-me-the-modular-paradigm",
+        "title": "EYES-ON-ME: The Modular Paradigm",
+        "level": 4
+      },
+      {
+        "id": "the-latent-payload-problem",
+        "title": "The Latent Payload Problem",
+        "level": 4
+      },
+      {
+        "id": "the-6-layer-defence",
+        "title": "The 6-Layer Defence",
+        "level": 2
+      },
+      {
+        "id": "layer-1-source-trust",
+        "title": "Layer 1: Source Trust",
+        "level": 3
+      },
+      {
+        "id": "layer-2-sanitisation",
+        "title": "Layer 2: Sanitisation",
+        "level": 3
+      },
+      {
+        "id": "layer-3-chunk-provenance",
+        "title": "Layer 3: Chunk Provenance",
+        "level": 3
+      },
+      {
+        "id": "layer-4-confidence-filtering",
+        "title": "Layer 4: Confidence Filtering",
+        "level": 3
+      },
+      {
+        "id": "layer-5-context-isolation",
+        "title": "Layer 5: Context Isolation",
+        "level": 3
+      },
+      {
+        "id": "layer-6-output-guardrails",
+        "title": "Layer 6: Output Guardrails",
+        "level": 3
+      },
+      {
+        "id": "rag-security-playbook",
+        "title": "RAG Security Playbook",
+        "level": 2
+      },
+      {
+        "id": "build-time",
+        "title": "Build Time",
+        "level": 3
+      },
+      {
+        "id": "deploy-time",
+        "title": "Deploy Time",
+        "level": 3
+      },
+      {
+        "id": "incident-time",
+        "title": "Incident Time",
+        "level": 3
+      },
+      {
+        "id": "key-takeaways",
+        "title": "Key Takeaways",
+        "level": 2
+      },
+      {
+        "id": "references",
+        "title": "References",
+        "level": 2
+      }
+    ],
+    "links": [
+      "https://utkarshpandey.in/blogs/rag-simplified",
+      "https://simonwillison.net/2025/Apr/9/mcp-prompt-injection/",
+      "https://simonwillison.net/2023/Apr/25/dual-llm-pattern/#confused-deputy-attacks",
+      "https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection",
+      "https://arxiv.org/abs/2302.12173",
+      "https://arxiv.org/abs/2406.05087",
+      "",
+      "",
+      "https://arxiv.org/abs/2510.00586",
+      "https://arxiv.org/abs/2512.24268",
+      "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+      "https://github.com/NVIDIA-NeMo/Guardrails",
+      "",
+      "https://arxiv.org/abs/2302.12173",
+      "https://arxiv.org/abs/2403.14720",
+      "https://arxiv.org/abs/2406.05087",
+      "https://arxiv.org/abs/2512.24268",
+      "https://arxiv.org/abs/2510.00586",
+      "https://arxiv.org/abs/1712.06751",
+      "https://arxiv.org/abs/2410.02163",
+      "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+      "https://owasp.org/www-project-top-10-for-large-language-model-applications/assets/PDF/OWASP-Top-10-for-LLMs-v2025.pdf",
+      "https://simonwillison.net/2025/Apr/9/mcp-prompt-injection/",
+      "https://simonwillison.net/2023/Apr/25/dual-llm-pattern/#confused-deputy-attacks",
+      "https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection",
+      "https://github.com/NVIDIA-NeMo/Guardrails",
+      "https://docs.nvidia.com/nemo/guardrails/latest/user-guides/community/llama-guard.html"
+    ],
+    "images": 3,
+    "sourceWords": 3832
+  },
+  {
+    "kind": "blogs",
+    "slug": "rag-simplified",
+    "headings": [
+      {
+        "id": "rag",
+        "title": "RAG?",
+        "level": 2
+      },
+      {
+        "id": "how-rag-works",
+        "title": "How RAG works",
+        "level": 2
+      },
+      {
+        "id": "why-rag-is-important-and-useful-now-more-than-ever",
+        "title": "Why RAG is important and useful, now more than ever",
+        "level": 2
+      },
+      {
+        "id": "how-does-it-work",
+        "title": "How does it work?",
+        "level": 2
+      },
+      {
+        "id": "create-external-data",
+        "title": "Create External Data",
+        "level": 3
+      },
+      {
+        "id": "retrieving-relevant-information",
+        "title": "Retrieving relevant information",
+        "level": 3
+      },
+      {
+        "id": "augment-the-llm-prompt",
+        "title": "Augment the LLM prompt",
+        "level": 3
+      },
+      {
+        "id": "types-of-rag",
+        "title": "Types of RAG",
+        "level": 2
+      },
+      {
+        "id": "1-naive-rag",
+        "title": "1. Naive RAG",
+        "level": 4
+      },
+      {
+        "id": "2-advanced-rag",
+        "title": "2. Advanced RAG",
+        "level": 4
+      },
+      {
+        "id": "3-modular-rag",
+        "title": "3. Modular RAG",
+        "level": 4
+      },
+      {
+        "id": "4-graph-rag",
+        "title": "4. Graph RAG",
+        "level": 4
+      },
+      {
+        "id": "5-agentic-rag",
+        "title": "5. Agentic RAG",
+        "level": 4
+      },
+      {
+        "id": "rag-vs-semantic-search",
+        "title": "RAG vs Semantic Search",
+        "level": 2
+      },
+      {
+        "id": "rag-vs-cag",
+        "title": "RAG vs CAG",
+        "level": 2
+      },
+      {
+        "id": "why-not-just-paste-text-into-a-normal-prompt",
+        "title": "Why Not Just Paste Text Into a Normal Prompt?",
+        "level": 4
+      },
+      {
+        "id": "where-this-leaves-me",
+        "title": "Where this leaves me",
+        "level": 2
+      }
+    ],
+    "links": [
+      "https://github.com/utkarsh125/git-intel"
+    ],
+    "images": 7,
+    "sourceWords": 2227
+  },
+  {
+    "kind": "blogs",
+    "slug": "why-ai-agents-forget-you",
+    "headings": [
+      {
+        "id": "the-amnesia-problem",
+        "title": "The 'Amnesia' Problem",
+        "level": 2
+      },
+      {
+        "id": "five-memory-types-five-solutions",
+        "title": "Five Memory Types, Five Solutions",
+        "level": 2
+      },
+      {
+        "id": "01---working-memory-whatever-fits-in-the-context-window",
+        "title": "01 - Working Memory: Whatever Fits in the Context Window",
+        "level": 3
+      },
+      {
+        "id": "02---episodic-memory-relevant-information-retrievable-on-demand",
+        "title": "02 - Episodic Memory: Relevant Information Retrievable On Demand",
+        "level": 3
+      },
+      {
+        "id": "03---semantic-memory-things-that-you-know",
+        "title": "03 - Semantic Memory: Things That You Know",
+        "level": 3
+      },
+      {
+        "id": "04---procedural-memory-how-to-accomplish-a-task-memorized",
+        "title": "04 - Procedural Memory: How to Accomplish a Task, Memorized",
+        "level": 3
+      },
+      {
+        "id": "05---hierarchical-memory-hot-warm-and-cold-memories-paged-memory-management",
+        "title": "05 - Hierarchical Memory: Hot, Warm, and Cold Memories; Paged Memory Management",
+        "level": 3
+      },
+      {
+        "id": "how-these-types-actually-complement-one-another",
+        "title": "How These Types Actually Complement One Another",
+        "level": 2
+      },
+      {
+        "id": "what-actually-goes-wrong-when-implementing-memory-in-agentic-ai",
+        "title": "What Actually Goes Wrong When Implementing Memory in Agentic AI",
+        "level": 2
+      },
+      {
+        "id": "how-were-currently-measuring-agentic-agents-memory-capabilities",
+        "title": "How We're Currently Measuring Agentic Agents' Memory Capabilities",
+        "level": 2
+      },
+      {
+        "id": "future-directions-for-memory-research-in-agentic-agents",
+        "title": "Future Directions for Memory Research in Agentic Agents",
+        "level": 2
+      },
+      {
+        "id": "references",
+        "title": "References",
+        "level": 2
+      }
+    ],
+    "links": [
+      "https://github.com/utkarsh125/automail-ai",
+      "https://github.com/minedojo/voyager",
+      "https://arxiv.org/abs/2502.12110",
+      "https://arxiv.org/abs/2512.13564",
+      "https://arxiv.org/abs/2601.02163",
+      "https://arxiv.org/abs/2602.13594",
+      "https://arxiv.org/abs/2603.07670",
+      "https://arxiv.org/abs/2305.16291"
+    ],
+    "images": 6,
+    "sourceWords": 1893
+  },
+  {
+    "kind": "projects",
+    "slug": "automail",
+    "sourceWords": 138,
+    "video": "/videos/automail.mp4",
+    "links": [
+      "https://github.com/utkarsh125/automail"
+    ]
+  },
+  {
+    "kind": "projects",
+    "slug": "git-intel",
+    "sourceWords": 140,
+    "video": "/videos/git-intel.mp4",
+    "links": [
+      "https://git-intel.onrender.com/",
+      "https://github.com/utkarsh125/git-intel"
+    ]
+  },
+  {
+    "kind": "projects",
+    "slug": "omnidocs",
+    "sourceWords": 139,
+    "video": "/videos/omnidocs.mp4",
+    "links": [
+      "https://omnidoc.utkarshpandey.in",
+      "https://github.com/aethryn/omnidoc"
+    ]
+  },
+  {
+    "kind": "projects",
+    "slug": "orbitone",
+    "sourceWords": 150,
+    "video": "/videos/orbitone.cloud.mp4",
+    "links": [
+      "https://github.com/utkarsh125/metaverse-2d"
+    ]
+  },
+  {
+    "kind": "projects",
+    "slug": "shellmancer",
+    "sourceWords": 140,
+    "video": "/videos/shellmancer.mp4",
+    "links": [
+      "https://shellmancer.vercel.app/",
+      "https://github.com/utkarsh125/shellmancer"
+    ]
+  }
+]

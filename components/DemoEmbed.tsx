@@ -1,0 +1,2 @@
+import s from './Media.module.css';
+export function DemoEmbed({src,title,caption,height=420}:{src:string;title:string;caption?:string;height?:number}){return <figure className={s.videoFigure}><div className={s.frame} style={{height}}><iframe src={src} title={title} loading="lazy" className={s.embedFrame} sandbox="allow-scripts allow-forms allow-popups" referrerPolicy="no-referrer"/></div>{caption&&<figcaption className={s.caption}>{caption}</figcaption>}<a className={s.demoLink} href={src} target="_blank" rel="noopener noreferrer">Open {title} ↗</a></figure>;}
