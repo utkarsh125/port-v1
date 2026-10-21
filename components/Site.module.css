@@ -98,4 +98,5 @@
 .notFound h1 { font-size:32px; }
 @media(min-width:1000px) { .articleShell .back { position:fixed; top:80px; left:24px; } }
 @media(max-width:999px) { .articleShell { padding-top:40px; } .articleShell .back { display:inline-flex; margin-bottom:44px; } }
-@media(max-width:600px) { .home { padding-top:96px; } .archive { padding-top:36px; } .articleShell { padding:40px 16px 48px; } .writingRow { gap:16px; } .home .section { margin-top:52px; } .experience { grid-template-columns:minmax(0,1fr); row-gap:3px; } .experience dt { font-size:15px; } .experience dt:not(:first-child) { margin-top:15px; } .experience dd { font-size:13px; white-space:normal; } .experimentPreview { display:none; } }
+@media(max-width:760px) { .experience { grid-template-columns:minmax(0,1fr); row-gap:3px; } .experience dt:not(:first-child) { margin-top:15px; } .experience dd { font-size:13px; white-space:normal; } }
+@media(max-width:600px) { .home { padding-top:96px; } .archive { padding-top:36px; } .articleShell { padding:40px 16px 48px; } .writingRow { gap:16px; } .home .section { margin-top:52px; } .experimentPreview { display:none; } }

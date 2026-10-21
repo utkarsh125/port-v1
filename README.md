@@ -88,7 +88,7 @@ To regenerate the web assets from the source clone, run `uv run --with fonttools
 
 All public content routes are prerendered. A standard Next.js host or Node server can run this build; image optimization uses Next.js's image handler. This is not a static `out/` export. No database, CMS, secrets, or account setup are needed.
 
-Production canonical URLs remain `https://www.utkarshpandey.in`; change `lib/site.ts` only when moving the domain. Hosting and DNS were not changed. The `/dev/media` fixture page is development-only and returns 404 in production.
+Canonical URLs currently use `https://v1.utkarshpandey.in`; change `lib/site.ts` when moving the domain. Hosting and DNS are configured separately. The `/dev/media` fixture page is development-only and returns 404 in production.
 
 ## Validation
 

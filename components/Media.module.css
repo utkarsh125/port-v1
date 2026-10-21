@@ -13,28 +13,15 @@
 .dialogImage img { position:absolute; inset:0; width:100%; height:100%; max-width:100%; max-height:100%; object-fit:contain; }
 .close { position:fixed; right:24px; top:20px; padding:8px 14px; background:#242424; border-radius:30px; font-size:13px; z-index:1; }
 .frame { position:relative; border-radius:16px; overflow:hidden; background:#101010; border:1px solid #272727; width:100%; isolation:isolate; }
-.frame video { display:block; width:100%; height:100%; object-fit:contain; }
-.videoPoster { position:absolute; inset:0; z-index:0; }
-.frame:fullscreen { border-radius:0; border:0; width:100%; height:100%; background:#000; display:flex; align-items:center; }
-.frame:fullscreen video { object-fit:contain; }
 .videoFigure { margin:36px 0; }
 .videoFigure:first-child { margin-top:0; }
-.paused::before { content:''; position:absolute; inset:0; background:#0005; pointer-events:none; z-index:1; }
-.controls { position:absolute; left:0; right:0; bottom:0; padding:10px 14px 8px; background:linear-gradient(transparent,rgba(0,0,0,.7)); opacity:0; transition:opacity 160ms; z-index:2; }
-.frame:hover .controls,.frame:focus-within .controls,.paused .controls,.touched .controls { opacity:1; }
-.controlRow { display:flex; align-items:center; gap:8px; height:0; opacity:0; overflow:hidden; transition:height 160ms,opacity 160ms; }
-.frame:hover .controlRow,.frame:focus-within .controlRow,.touched .controlRow { height:36px; opacity:1; }
-.control { width:32px; height:32px; border-radius:50%; background:transparent; display:grid; place-items:center; flex-shrink:0; padding:6px; color:#fff; }
-.control:hover { background:#ffffff22; }
-.time { font-size:10px; line-height:1; font-variant-numeric:tabular-nums; color:#eee; white-space:nowrap; }
-.spacer { flex:1; }
-.progress { width:100%; margin:0; display:block; height:12px; cursor:pointer; accent-color:#efede9; background:transparent; }
-.progress::-webkit-slider-runnable-track { height:4px; border-radius:5px; background:#ffffff70; }
-.progress::-webkit-slider-thumb { margin-top:-6px; }
-.volume { width:64px; height:20px; accent-color:#eee; }
-.bigPlay { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:transparent; width:76px; height:76px; display:grid; place-items:center; z-index:3; color:#fff; filter:drop-shadow(0 2px 8px #0009); }
-.bigPlay svg { width:58px; height:58px; stroke-width:0; }
-.error { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; background:#000c; color:#ddd; padding:20px; font-size:13px; text-align:center; }
+.simpleFrame { position:relative; overflow:hidden; border:1px solid #272727; border-radius:16px; background:#1e1e1e; isolation:isolate; }
+.simplePlayer { display:block; width:100%; background-color:#1e1e1e; background-size:cover; background-position:center; }
+.simpleError { position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; background:#000d; color:#fff; text-align:center; font-size:13px; }
+.simpleError a { color:#fff; background:#ffffff20; border:1px solid #ffffff30; border-radius:999px; padding:7px 12px; text-decoration:none; }
+.simpleError a:hover { background:#ffffff35; }
+.bigPlay { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:#0009; border:1px solid #ffffff50; border-radius:50%; width:64px; height:64px; display:grid; place-items:center; z-index:4; color:#fff; box-shadow:0 6px 24px #0006; }
+.bigPlay:hover { background:#000c; }
 .embedButton { position:relative; padding:0; width:100%; height:100%; display:block; background:transparent; overflow:hidden; }
 .embedPoster { position:absolute; inset:0; }
 .embedButton img { width:100%; height:100%; display:block; object-fit:cover; }
@@ -42,6 +29,4 @@
 .embedFrame { display:block; border:0; width:100%; height:100%; }
 .demoLink { display:block; margin-top:10px; text-align:center; font-size:12px; color:var(--muted); }
 @media(min-width:1400px) { .wide { width:100%; } }
-@media(hover:none) { .controls { opacity:1; } }
-@media(max-width:400px) { .controls { padding-left:9px; padding-right:9px; } .controlRow { gap:3px; } .volume { width:42px; } .time { font-size:9px; } }
 @media(prefers-reduced-motion:reduce) { .dialog[open],.dialog[open]::backdrop { animation:none; } }

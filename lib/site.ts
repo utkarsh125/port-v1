@@ -1,5 +1,5 @@
 export const site = {
-  name: 'Utkarsh Pandey', url: 'https://www.utkarshpandey.in',
+  name: 'Utkarsh Pandey', url: 'https://v1.utkarshpandey.in',
   description: 'Full-stack developer building thoughtful web experiences. Notes on software, AI systems, and security.',
   email: 'hello@utkarshpandey.in',
   resume: 'https://drive.google.com/file/d/1Bi0AGXBAPg5edaXlEbpJNUYmHsmrjZNU/view',
