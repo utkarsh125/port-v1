@@ -1,37 +1,83 @@
 'use client';
-import {useEffect,useRef,useState} from 'react';
+
+import {useEffect, useId, useRef, useState} from 'react';
+import type {KeyboardEvent} from 'react';
 import type {Heading} from '@/lib/types';
 import s from './Outline.module.css';
-export function Outline({headings}:{headings:Heading[]}) {
-  const visible=headings.filter(h=>h.level>=2&&h.level<=4);
-  const [active,setActive]=useState(visible[0]?.id);
-  const details=useRef<HTMLDetailsElement>(null);
 
-  useEffect(()=>{
-    const nodes=visible.map(h=>document.getElementById(h.id)).filter((node):node is HTMLElement=>Boolean(node));
-    if(!nodes.length)return;
-    let frame=0;
-    const update=()=>{
-      const current=[...nodes].reverse().find(node=>node.getBoundingClientRect().top<=100);
-      setActive(current?.id??nodes[0].id);
+export function Outline({headings}: {headings: Heading[]}) {
+  const visible = headings.filter(heading => heading.level >= 2 && heading.level <= 4);
+  const [active, setActive] = useState(visible[0]?.id);
+  const [progress, setProgress] = useState(0);
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
+  const panel = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const nodes = visible.map(heading => document.getElementById(heading.id)).filter((node): node is HTMLElement => Boolean(node));
+    let frame = 0;
+    const update = () => {
+      const current = [...nodes].reverse().find(node => node.getBoundingClientRect().top <= 120);
+      if (nodes.length) setActive(current?.id ?? nodes[0].id);
+      const distance = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(distance > 0 ? Math.min(100, Math.max(0, window.scrollY / distance * 100)) : 100);
     };
-    const schedule=()=>{
-      cancelAnimationFrame(frame);
-      frame=requestAnimationFrame(update);
-    };
-    window.addEventListener('scroll',schedule,{passive:true});
-    window.addEventListener('resize',schedule);
-    window.addEventListener('hashchange',schedule);
+    const schedule = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(update); };
+    window.addEventListener('scroll', schedule, {passive: true});
+    window.addEventListener('resize', schedule);
+    window.addEventListener('hashchange', schedule);
     schedule();
-    return()=>{
+    return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener('scroll',schedule);
-      window.removeEventListener('resize',schedule);
-      window.removeEventListener('hashchange',schedule);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      window.removeEventListener('hashchange', schedule);
     };
-  },[headings]);
+  }, [headings]);
 
-  if(!visible.length)return null;
-  const list=(mobile:boolean)=><ul>{visible.map(h=><li key={h.id} className={h.level===3?s.sub:h.level===4?s.subSub:undefined}><a href={`#${h.id}`} aria-current={active===h.id?'location':undefined} onClick={()=>{setActive(h.id);if(mobile&&details.current)details.current.open=false;}}>{h.title}</a></li>)}</ul>;
-  return <nav aria-label="Article contents" className={s.outline}><div className={s.desktop}><p className={s.label}>Contents</p>{list(false)}</div><details ref={details} className={s.mobile}><summary>Contents</summary>{list(true)}</details></nav>;
+  useEffect(() => {
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    panel.current?.querySelector<HTMLElement>(`a[aria-current="location"]`)?.focus();
+    const onEscape = (event: globalThis.KeyboardEvent) => {
+      if (event.key === 'Escape') { setOpen(false); trigger.current?.focus(); }
+    };
+    document.addEventListener('keydown', onEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', onEscape);
+    };
+  }, [open]);
+
+  if (!visible.length) return null;
+  const currentTitle = visible.find(heading => heading.id === active)?.title ?? visible[0].title;
+  const close = () => { setOpen(false); trigger.current?.focus(); };
+  const keepFocusInside = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== 'Tab') return;
+    const focusable = panel.current?.querySelectorAll<HTMLElement>('a, button');
+    if (!focusable?.length) return;
+    const first = focusable[0], last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  };
+
+  return <nav aria-label="Table of contents" className={s.outline}>
+    {open && <button type="button" className={s.backdrop} aria-label="Close table of contents" tabIndex={-1} onClick={close}/>}
+    <div ref={panel} className={`${s.capsule} ${open ? s.expanded : ''}`} role={open ? 'dialog' : undefined} aria-modal={open ? 'true' : undefined} aria-label={open ? 'Table of contents' : undefined} onKeyDown={keepFocusInside}>
+      <div id={panelId} className={s.contents} hidden={!open}>
+        <p className={s.label}>Table of contents</p>
+        <ul>{visible.map(heading => <li key={heading.id} className={heading.level === 3 ? s.sub : heading.level === 4 ? s.subSub : undefined}>
+          <a href={`#${heading.id}`} aria-current={active === heading.id ? 'location' : undefined} onClick={() => { setActive(heading.id); setOpen(false); requestAnimationFrame(() => { const target = document.getElementById(heading.id); if (target) { target.tabIndex = -1; target.focus({preventScroll: true}); } }); }}>
+            <span>{heading.title}</span>{active === heading.id && <span className={s.activeDot} aria-hidden="true"/>}
+          </a>
+        </li>)}</ul>
+      </div>
+      <button ref={trigger} type="button" className={s.trigger} aria-expanded={open} aria-controls={panelId} onClick={() => setOpen(value => !value)}>
+        <span className={s.dot} aria-hidden="true"/><span className={s.current}>{currentTitle}</span>
+        <span className={s.progress} style={{background: `conic-gradient(#f5f5f2 ${progress}%, #4c514b ${progress}%)`}} aria-hidden="true"><span/></span>
+      </button>
+    </div>
+  </nav>;
 }

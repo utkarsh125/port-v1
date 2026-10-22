@@ -1,10 +1,10 @@
-:root { color-scheme:dark; --background:#000; --foreground:#fff; --muted:#92928f; --line:#242423; --surface:#101010; --font:var(--font-sf-pro),-apple-system,BlinkMacSystemFont,system-ui,sans-serif; }
+:root { color-scheme:dark; --background:#091413; --foreground:#fff; --muted:#a3aaa1; --line:#374135; --surface:#242c22; --font:var(--font-sf-pro),-apple-system,BlinkMacSystemFont,system-ui,sans-serif; }
 * { box-sizing:border-box; scrollbar-width:thin; scrollbar-color:#454545 transparent; }
 *::-webkit-scrollbar { width:5px; height:5px; }
 *::-webkit-scrollbar-track { background:transparent; }
 *::-webkit-scrollbar-thumb { background:#454545; border-radius:999px; }
 *::-webkit-scrollbar-thumb:hover { background:#666; }
-html { scroll-behavior:smooth; scroll-padding-top:40px; }
+html { background:var(--background); scroll-behavior:smooth; scroll-padding-top:40px; }
 body { margin:0; background:var(--background); color:var(--foreground); font-family:var(--font); font-size:15px; line-height:20px; letter-spacing:-.24px; font-weight:500; font-optical-sizing:auto; -webkit-font-smoothing:antialiased; }
 ::selection { background:#3c3c39; color:#fff; }
 a { color:inherit; text-underline-offset:4px; text-decoration-color:#646460; transition:color 160ms,text-decoration-color 160ms; }

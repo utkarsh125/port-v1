@@ -1,0 +1,2 @@
+.banner { width:100%; aspect-ratio:16/9; display:flex; align-items:center; justify-content:center; gap:clamp(8px,2.2vw,16px); overflow:hidden; border-radius:16px; background:linear-gradient(180deg,#e8c0f3 0%,#ba82d0 36%,#8b4eac 67%,#4e0d77 100%); color:#ded5e7; font-family:var(--font-sf-pro),var(--font); font-size:clamp(24px,8vw,48px); line-height:1; letter-spacing:-.055em; font-weight:400; white-space:nowrap; }
+.star { font-size:.82em; line-height:1; letter-spacing:0; }
