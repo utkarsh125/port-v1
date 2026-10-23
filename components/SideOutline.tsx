@@ -6,7 +6,7 @@ import type {Heading} from '@/lib/types';
 import {Arrow} from './Icon';
 import s from './SideOutline.module.css';
 
-export function SideOutline({title,headings}:{title:string;headings:Heading[]}) {
+export function SideOutline({title,headings,blog=false}:{title:string;headings:Heading[];blog?:boolean}) {
   const visible=headings.filter(({level})=>level>=2&&level<=4);
   const [active,setActive]=useState('article-start');
 
@@ -25,7 +25,7 @@ export function SideOutline({title,headings}:{title:string;headings:Heading[]}) 
     return ()=>{cancelAnimationFrame(frame);window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);window.removeEventListener('hashchange',schedule);};
   },[headings]);
 
-  return <aside className={s.sidebar}>
+  return <aside className={`${s.sidebar} ${blog?s.blogSidebar:''}`}>
     <Link href="/" className={s.return}><Arrow direction="left"/> Return</Link>
     <nav aria-label="Page sections">
       <ul className={s.list}>
