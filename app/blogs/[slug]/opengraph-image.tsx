@@ -8,7 +8,7 @@ export const alt='Article title and description by Utkarsh Pandey';
 export const size={width:1200,height:630};
 export const contentType='image/png';
 
-const logoSvg=(await readFile(join(process.cwd(),'public/wolf-logo-white.svg'),'utf8')).replace('fill="#fff"','fill="#080d09"');
+const logoSvg=await readFile(join(process.cwd(),'public/wolf-logo-white.svg'),'utf8');
 const logoSrc=`data:image/svg+xml;base64,${Buffer.from(logoSvg).toString('base64')}`;
 
 export function generateStaticParams(){return blogMetadata.map(({slug})=>({slug}));}
@@ -19,8 +19,8 @@ export default async function Image({params}:{params:Promise<{slug:string}>}) {
   if(!post) notFound();
 
   return new ImageResponse(
-    <div style={{width:'100%',height:'100%',display:'flex',flexDirection:'column',justifyContent:'space-between',padding:'64px 72px',backgroundColor:'#66BB6A',color:'#080d09',fontFamily:'Arial, sans-serif'}}>
-      <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',paddingBottom:24,borderBottom:'2px solid #080d09'}}>
+    <div style={{width:'100%',height:'100%',display:'flex',flexDirection:'column',justifyContent:'space-between',padding:'64px 72px',backgroundColor:'#475569',color:'#fff',fontFamily:'Arial, sans-serif'}}>
+      <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',paddingBottom:24,borderBottom:'2px solid #fff'}}>
         <div style={{display:'flex',alignItems:'center',gap:18}}>
           <img src={logoSrc} alt="" width={72} height={54}/>
           <span style={{fontSize:27,fontWeight:700,letterSpacing:-0.6}}>Utkarsh Pandey</span>
