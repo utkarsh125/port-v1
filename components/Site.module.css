@@ -78,7 +78,7 @@
 .prose strong { font-weight:600; color:var(--foreground); }
 .prose blockquote { border-left:2px solid var(--line); padding:4px 0 4px 20px; color:var(--muted); }
 .prose hr { border:0; border-top:1px solid var(--line); margin:36px 0; }
-.prose :not(pre)>code { background:var(--surface); border:1px solid var(--line); padding:2px 5px; border-radius:5px; font-size:.84em; }
+.prose :not(pre)>code { display:inline-block; max-width:100%; overflow-wrap:anywhere; background:#3c3730; color:#f3ebdd; padding:0 4px; border-radius:4px; font-size:.84em; line-height:1.3; }
 .prose pre { overflow-x:auto; padding:20px; border:1px solid var(--line); border-radius:12px; font-size:13px; line-height:1.8; background:var(--surface); color:var(--foreground); }
 .prose pre code { display:grid; }
 .prose [data-rehype-pretty-code-figure] { margin:28px 0; }

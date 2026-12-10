@@ -1,4 +1,4 @@
-.sidebar { display:none; min-width:0; font-family:var(--font-sf-pro-text),var(--font); font-size:14px; line-height:20px; font-weight:450; }
+.sidebar { display:none; min-width:0; font-family:var(--font-sf-pro-text),var(--font); font-size:14px; line-height:20px; font-weight:450; letter-spacing:-.2px; }
 .return { display:inline-flex; align-items:center; gap:7px; margin-bottom:28px; color:var(--muted); text-decoration:none; }
 .return:hover { color:var(--foreground); }
 .list { margin:0; padding:0 0 0 18px; list-style:none; }
