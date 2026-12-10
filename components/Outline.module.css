@@ -16,7 +16,10 @@
   border-radius:999px;
   background:#303030;
   color:var(--capsule-text);
-  box-shadow:inset 0 1px 2px rgb(255 255 255 / .08),0 2px 6px #0004,0 12px 32px #0007;
+  box-shadow:
+    inset 0 2px 4px rgb(255 255 255 / .16),
+    inset 0 -3px 7px rgb(0 0 0 / .42),
+    0 2px 6px #0004,0 12px 32px #0007;
   pointer-events:auto;
 }
 @supports (mask-composite:exclude) {
@@ -25,19 +28,34 @@
     position:absolute;
     inset:0;
     border-radius:inherit;
-    padding:1px;
-    background:conic-gradient(from 28deg,rgb(255 255 255 / .05),transparent 17%,rgb(255 255 255 / .44) 26%,rgb(255 255 255 / .1) 42%,transparent 62%,rgb(255 255 255 / .72) 74%,rgb(255 255 255 / .18) 87%,rgb(255 255 255 / .05));
+    padding:2px;
+    opacity:.84;
+    background:conic-gradient(from 28deg,
+      rgb(255 255 255 / .18),
+      #ffe0aa 16%,
+      #fff 19%,
+      #91daff 22%,
+      rgb(255 255 255 / .56) 28%,
+      rgb(255 255 255 / .2) 43%,
+      rgb(255 255 255 / .14) 59%,
+      #a6c6ff 69%,
+      #fff 73%,
+      #ffd2a0 77%,
+      rgb(255 255 255 / .64) 82%,
+      rgb(255 255 255 / .18));
+    transition:opacity 160ms ease;
     mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
     mask-composite:exclude;
     pointer-events:none;
   }
+  .capsule:has(.trigger:active)::after { opacity:1; }
 }
 .expanded { --capsule-opacity:.76; width:min(392px,calc(100vw - 32px)); border-radius:22px; }
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
   .capsule {
     background:
-      radial-gradient(ellipse at 0% 35%,rgb(255 255 255 / .16),transparent 36%),
-      radial-gradient(ellipse at 86% 105%,rgb(255 255 255 / .12),transparent 48%),
+      radial-gradient(ellipse at 0% 35%,rgb(255 255 255 / .22),transparent 38%),
+      radial-gradient(ellipse at 86% 105%,rgb(255 255 255 / .14),transparent 48%),
       rgb(0 0 0 / var(--capsule-opacity));
     -webkit-backdrop-filter:blur(16px);
     backdrop-filter:blur(16px);
@@ -65,4 +83,4 @@
 .sub a { padding-left:25px; }
 .subSub a { padding-left:39px; }
 @media(max-width:480px) { .outline { bottom:12px; } .contents ul { max-height:52vh; } }
-@media(prefers-reduced-motion:reduce) { .contents a { transition:none; } }
+@media(prefers-reduced-motion:reduce) { .contents a,.capsule::after { transition:none; } }
