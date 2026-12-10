@@ -1,7 +1,7 @@
 'use client';
 
 import {useEffect, useId, useRef, useState} from 'react';
-import type {KeyboardEvent} from 'react';
+import type {CSSProperties, KeyboardEvent} from 'react';
 import type {Heading} from '@/lib/types';
 import s from './Outline.module.css';
 
@@ -11,6 +11,7 @@ export function Outline({headings}: {headings: Heading[]}) {
   const [progress, setProgress] = useState(0);
   const [open, setOpen] = useState(false);
   const panelId = useId();
+  const refractionId = `outline-refraction-${panelId}`;
   const panel = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
 
@@ -64,8 +65,16 @@ export function Outline({headings}: {headings: Heading[]}) {
   };
 
   return <nav aria-label="Table of contents" className={s.outline}>
+    <svg className={s.filterDefinitions} width="0" height="0" aria-hidden="true">
+      <defs>
+        <filter id={refractionId} x="0%" y="0%" width="100%" height="100%" primitiveUnits="objectBoundingBox" colorInterpolationFilters="sRGB">
+          <feImage href={open ? '/outline-refraction-panel.png' : '/outline-refraction-pill.png'} x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="edgeOffsets"/>
+          <feDisplacementMap in="SourceGraphic" in2="edgeOffsets" scale={open ? .065 : .2} xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+      </defs>
+    </svg>
     {open && <button type="button" className={s.backdrop} aria-label="Close table of contents" tabIndex={-1} onClick={close}/>}
-    <div ref={panel} className={`${s.capsule} ${open ? s.expanded : ''}`} role={open ? 'dialog' : undefined} aria-modal={open ? 'true' : undefined} aria-label={open ? 'Table of contents' : undefined} onKeyDown={keepFocusInside}>
+    <div ref={panel} style={{'--capsule-refraction': `url("#${refractionId}")`} as CSSProperties} className={`${s.capsule} ${open ? s.expanded : ''}`} role={open ? 'dialog' : undefined} aria-modal={open ? 'true' : undefined} aria-label={open ? 'Table of contents' : undefined} onKeyDown={keepFocusInside}>
       <div id={panelId} className={s.contents} hidden={!open}>
         <p className={s.label}>Table of contents</p>
         <ul>{visible.map(heading => <li key={heading.id} className={heading.level === 3 ? s.sub : heading.level === 4 ? s.subSub : undefined}>
