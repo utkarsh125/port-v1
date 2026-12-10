@@ -1,24 +1,23 @@
 .outline { position:fixed; z-index:30; inset:auto 0 16px; pointer-events:none; font-family:var(--font-sf-pro-text),var(--font); font-size:13px; line-height:18px; letter-spacing:-.1px; }
-.backdrop { position:fixed; z-index:0; inset:0; width:100%; height:100%; border:0; padding:0; background:rgba(28,12,49,.44); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); pointer-events:auto; cursor:default; }
-.capsule { position:relative; z-index:1; width:min(310px,calc(100vw - 32px)); margin:auto; overflow:hidden; border:1px solid #654394; border-radius:999px; background:#caa8ef; color:#000; box-shadow:0 12px 36px #180d2860; pointer-events:auto; }
+.backdrop { position:fixed; z-index:0; inset:0; width:100%; height:100%; border:0; padding:0; background:rgba(0,0,0,.44); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); pointer-events:auto; cursor:default; }
+.capsule { --capsule-background:#f3ebdd; --capsule-selected:#e4d5bb; --capsule-text:#2c2c2c; --capsule-muted:#594c3d; --capsule-accent:#806447; --capsule-track:#c9b89e; position:relative; z-index:1; width:min(310px,calc(100vw - 32px)); margin:auto; overflow:hidden; border:1px solid var(--capsule-track); border-radius:999px; background:var(--capsule-background); color:var(--capsule-text); box-shadow:0 12px 36px #0006; pointer-events:auto; }
 .expanded { width:min(392px,calc(100vw - 32px)); border-radius:22px; }
 .trigger { display:flex; align-items:center; gap:12px; width:100%; min-height:48px; padding:8px 12px 8px 17px; border:0; background:transparent; color:inherit; font:inherit; text-align:left; cursor:pointer; }
-.trigger:focus-visible,.contents a:focus-visible { outline:2px solid #000; outline-offset:-3px; }
-.dot { flex:none; width:7px; height:7px; border-radius:50%; background:#000; }
+.trigger:focus-visible,.contents a:focus-visible { outline:2px solid var(--capsule-accent); outline-offset:-3px; }
+.dot { flex:none; width:7px; height:7px; border-radius:50%; background:currentColor; }
 .current { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .progress { flex:none; display:grid; place-items:center; width:25px; height:25px; border-radius:50%; }
-.progress span { width:19px; height:19px; border-radius:50%; background:#caa8ef; }
+.progress span { width:19px; height:19px; border-radius:50%; background:var(--capsule-background); }
 .contents { padding:20px 12px 8px; }
 .contents[hidden] { display:none; }
-.label { margin:0 10px 13px; color:var(--muted); font-size:10px; line-height:14px; font-weight:600; letter-spacing:.13em; text-transform:uppercase; }
+.label { margin:0 10px 13px; color:var(--capsule-muted); font-size:10px; line-height:14px; font-weight:600; letter-spacing:.13em; text-transform:uppercase; }
 .contents ul { margin:0; padding:0; max-height:min(56vh,440px); overflow:auto; list-style:none; scrollbar-width:none; }
 .contents ul::-webkit-scrollbar { display:none; }
 .contents li { margin:1px 0; }
-.contents a { display:flex; align-items:center; gap:12px; min-height:38px; padding:8px 12px; border-radius:10px; color:var(--muted); text-decoration:none; transition:background 120ms ease,color 120ms ease; }
-.contents a:hover,.contents a:focus-visible { color:#000; background:#dbbff5; }
-.contents a[aria-current='location'] { color:#000; background:#dbbff5; }
+.contents a { display:flex; align-items:center; gap:12px; min-height:38px; padding:8px 12px; border-radius:10px; color:var(--capsule-muted); text-decoration:none; transition:background 120ms ease,color 120ms ease; }
+.contents a:hover,.contents a:focus-visible,.contents a[aria-current='location'] { color:var(--capsule-text); background:var(--capsule-selected); }
 .contents a>span:first-child { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.activeDot { flex:none; width:6px; height:6px; border-radius:50%; background:#000; }
+.activeDot { flex:none; width:6px; height:6px; border-radius:50%; background:currentColor; }
 .sub a { padding-left:25px; }
 .subSub a { padding-left:39px; }
 @media(max-width:480px) { .outline { bottom:12px; } .contents ul { max-height:52vh; } }
