@@ -19,7 +19,7 @@ export default async function Image({params}:{params:Promise<{slug:string}>}) {
   if(!post) notFound();
 
   return new ImageResponse(
-    <div style={{width:'100%',height:'100%',display:'flex',flexDirection:'column',justifyContent:'space-between',padding:'64px 72px',backgroundColor:'#475569',color:'#fff',fontFamily:'Arial, sans-serif'}}>
+    <div style={{width:'100%',height:'100%',display:'flex',flexDirection:'column',justifyContent:'space-between',padding:'64px 72px',backgroundColor:'#2C2C2C',color:'#fff',fontFamily:'Arial, sans-serif'}}>
       <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',paddingBottom:24,borderBottom:'2px solid #fff'}}>
         <div style={{display:'flex',alignItems:'center',gap:18}}>
           <img src={logoSrc} alt="" width={72} height={54}/>

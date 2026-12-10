@@ -1,4 +1,4 @@
-:root { color-scheme:dark; --background:#475569; --foreground:#fff; --muted:#e2e8f0; --line:#94a3b8; --surface:#334155; --font:var(--font-sf-pro),-apple-system,BlinkMacSystemFont,system-ui,sans-serif; }
+:root { color-scheme:dark; --background:#2C2C2C; --foreground:#fff; --muted:#e2e8f0; --line:#94a3b8; --surface:#334155; --font:var(--font-sf-pro),-apple-system,BlinkMacSystemFont,system-ui,sans-serif; }
 * { box-sizing:border-box; scrollbar-width:thin; scrollbar-color:var(--line) transparent; }
 *::-webkit-scrollbar { width:5px; height:5px; }
 *::-webkit-scrollbar-track { background:transparent; }
