@@ -76,7 +76,7 @@ export function Outline({headings}: {headings: Heading[]}) {
       </div>
       <button ref={trigger} type="button" className={s.trigger} aria-expanded={open} aria-controls={panelId} onClick={() => setOpen(value => !value)}>
         <span className={s.dot} aria-hidden="true"/><span className={s.current}>{currentTitle}</span>
-        <span className={s.progress} style={{background: `conic-gradient(var(--capsule-accent) ${progress}%, var(--capsule-track) ${progress}%)`}} aria-hidden="true"><span/></span>
+        <span className={s.progress} style={{background: `conic-gradient(var(--capsule-accent) ${progress}%, var(--capsule-track) ${progress}%)`}} aria-hidden="true"/>
       </button>
     </div>
   </nav>;
