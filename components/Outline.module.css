@@ -2,12 +2,12 @@
 .backdrop { position:fixed; z-index:0; inset:0; width:100%; height:100%; border:0; padding:0; background:rgba(0,0,0,.28); pointer-events:auto; cursor:default; }
 .filterDefinitions { position:absolute; pointer-events:none; }
 .capsule {
-  --capsule-selected:rgb(255 255 255 / .14);
-  --capsule-text:#fff;
-  --capsule-muted:#e6e6e6;
-  --capsule-accent:#fff;
-  --capsule-track:rgb(255 255 255 / .28);
-  --capsule-opacity:.52;
+  --capsule-selected:rgb(0 0 0 / .07);
+  --capsule-text:var(--foreground);
+  --capsule-muted:#424242;
+  --capsule-accent:var(--foreground);
+  --capsule-track:rgb(0 0 0 / .2);
+  --capsule-opacity:.58;
   position:relative;
   z-index:1;
   width:min(310px,calc(100vw - 32px));
@@ -15,21 +15,21 @@
   overflow:hidden;
   border:1px solid transparent;
   border-radius:999px;
-  background:#303030;
+  background:var(--surface);
   color:var(--capsule-text);
-  text-shadow:0 1px 3px #000c;
+  text-shadow:0 1px 3px #fffc;
   box-shadow:
     inset 0 2px 7px rgb(255 255 255 / .11),
     inset 0 -2px 5px rgb(0 0 0 / .24),
-    0 2px 6px #0004,0 12px 32px #0007;
+    0 2px 6px #0002,0 12px 32px #0003;
   pointer-events:auto;
 }
-.expanded { --capsule-opacity:.64; width:min(392px,calc(100vw - 32px)); border-radius:22px; }
+.expanded { --capsule-opacity:.78; width:min(392px,calc(100vw - 32px)); border-radius:22px; }
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
   .capsule {
     background:
       radial-gradient(ellipse at 0% 0%,rgb(255 255 255 / .12),transparent 52%),
-      rgb(0 0 0 / var(--capsule-opacity));
+      rgb(255 255 255 / var(--capsule-opacity));
     -webkit-backdrop-filter:blur(1.6px);
     backdrop-filter:blur(1.6px);
   }
@@ -39,7 +39,7 @@
   .capsule { backdrop-filter:blur(1.6px) var(--capsule-refraction); }
 }
 @media (prefers-reduced-transparency:reduce) {
-  .capsule { background:#303030; -webkit-backdrop-filter:none; backdrop-filter:none; }
+  .capsule { background:var(--surface); -webkit-backdrop-filter:none; backdrop-filter:none; }
 }
 .trigger { display:flex; align-items:center; gap:12px; width:100%; min-height:48px; padding:8px 12px 8px 17px; border:0; background:transparent; color:inherit; font:inherit; letter-spacing:inherit; text-align:left; cursor:pointer; }
 .trigger:focus-visible,.contents a:focus-visible { outline:2px solid var(--capsule-accent); outline-offset:-3px; }
